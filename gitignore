@@ -1,0 +1,30 @@
+# simulator build/run artifacts
+sim/*.vvp
+sim/*.vcd
+sim/*.fsdb
+sim/*.log
+sim/simv
+sim/simv.daidir/
+sim/csrc/
+sim/DVEfiles/
+sim/result_*.txt
+sim/regression_report.txt
+work/
+transcript
+vsim.wlf
+*.wlf
+*.shm/
+*.vpd
+
+# Verilator
+obj_dir/
+
+# editor/OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# python
+__pycache__/
+*.pyc

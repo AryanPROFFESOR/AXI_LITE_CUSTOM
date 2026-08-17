@@ -1,0 +1,55 @@
+# CI for the AXI4-Lite verification environment.
+#
+# Honest heads-up for anyone reading this before relying on it: GitHub's
+# hosted runners don't have a VCS/Questa/Xcelium license sitting around
+# (and realistically never will, those are expensive commercial tools),
+# so this workflow can't run the "real" class-based testbench under tb/.
+# What it CAN do, and what it does here, is:
+#
+#   1. Install Icarus Verilog (open source, free) and run the flattened
+#      smoke test in sim/tb_flat_iverilog.sv against sim/tb_flat.vvp.
+#      This is a genuine, executed regression check, not a rubber stamp -
+#      it will fail the build if the DUT's core write/read/byte-strobe/
+#      error/reset logic breaks.
+#   2. Lint-check the interface-based RTL with Verilator, since Verilator
+#      IS free and does understand SV interfaces well enough for a lint
+#      pass even though it can't run the full constrained-random env.
+#
+# If you've got a license for one of the real simulators, wire up a
+# self-hosted runner and add a job that calls `make regress SIM=vcs` (or
+# questa/xrun) - the Makefile and scripts/run_regression.py are already
+# built to be driven from CI, they just need somewhere with a license to
+# run on.
+name: regression
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  iverilog-flat-smoke:
+    name: Icarus Verilog - flattened DUT smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq iverilog
+
+      - name: Run the flat smoke test
+        run: make iverilog_flat
+
+  verilator-lint:
+    name: Verilator - RTL/interface lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Verilator
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq verilator
+
+      - name: Lint the interface + DUT
+        run: make verilator_lint
