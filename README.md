@@ -21,7 +21,7 @@ This repository covers the complete RTL-to-Bitstream pipeline: from interface-ba
     ├── axi_lite_slave_dut.sv        reference AXI4-Lite slave (interface port)
     ├── axi_lite_slave_dut_flat.sv   same DUT logic, flat ports (used for Vivado IP Packaging)
     ├── component.xml                Vivado IP definition file
-    ├── Results/                     Hardware synthesis, layout, timing closure, and waveform screenshots
+    ├── Results/                     Hardware synthesis, layout, timing closure, power, and waveform screenshots
     ├── tb_flat_iverilog.sv          procedural fallback TB - verified passing in Vivado Xsim/Icarus
     ├── axi_lite_*                   Class-based TB environment (driver, monitor, scoreboard, coverage)
     ├── tb_top.sv                    sim top: clk/rst, test selection, watchdog
@@ -32,7 +32,7 @@ This repository covers the complete RTL-to-Bitstream pipeline: from interface-ba
 
 ## Zynq-7000 Hardware Integration
 
-![Zynq-7000 Block Design](Results/block%20diagram.png)
+<img src="Results/block%20diagram.png" alt="Zynq-7000 Block Design" width="800"/>
 
 This IP has been fully packaged and integrated into a Vivado Block Design targeting the `xc7020clg484-1` (ZedBoard) architecture. 
 
@@ -44,14 +44,17 @@ Vivado’s IP Packager can struggle to infer AXI interfaces from SystemVerilog `
 2. **Block Design (PS-PL Integration):** The IP is instantiated alongside the Zynq7 Processing System and wired via an AXI Interconnect using Connection Automation.
 3. **Memory Mapping:** The ARM processor accesses the custom slave registers via a 1GB address space allocation (Base Address: `0x4000_0000`).
 4. **Timing & Bitstream:** The design successfully passes place-and-route with positive timing slack (WNS > 2.9 ns) and generates a complete bitstream (`.xsa` hardware handoff ready for Vitis / QEMU emulation). 
+5. **Power Analysis:** Post-implementation power analysis reports a total on-chip power of 1.676 W (92% dynamic, 8% static), maintaining a safe junction temperature of 44.3°C.
 
-![Implementation Timing Summary](Results/timing.png)
+<img src="Results/timing.png" alt="Implementation Timing Summary" width="800"/>
+<br>
+<img src="Results/power.png" alt="Implementation Power Summary" width="800"/>
 
 *See the `Results/` directory for additional block diagrams, implemented device slices, power reports, and timing summaries.*
 
 ## Quick Start: Simulation
 
-![AXI-Lite Simulation Waveform](Results/simualtion.png)
+<img src="Results/simualtion.png" alt="AXI-Lite Simulation Waveform" width="800"/>
 
 You can verify the core logic immediately without a heavy IDE or simulator license. 
 
