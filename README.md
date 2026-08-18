@@ -1,7 +1,3 @@
-Here is the pristine, fully corrected Markdown. It uses HTML image tags with `%20` in place of spaces to guarantee that GitHub's web renderer displays the images and sizes them perfectly.
-
-Just click the pencil icon on your `README.md` in GitHub, delete everything, paste the text below exactly as it is, and click **Commit changes**.
-
 ```markdown
 # AXI4-Lite Custom IP & Verification Environment
 
